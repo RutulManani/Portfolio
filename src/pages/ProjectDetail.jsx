@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import AirbnbProject from './projects/AirbnbProject';
 import SpendSmartProject from './projects/SpendSmartProject';
 import LocusProject from './projects/LocusProject';
-import VeritasProject from './projects/VeritasProject';
+import VeritasCaseStudy from './projects/VeritasCaseStudy';
 import '../components/ProjectDetail.css';
 
 const ProjectDetail = () => {
@@ -22,7 +22,7 @@ const ProjectDetail = () => {
         return <LocusProject />;
             case '6':
       case 'veritas':
-        return <VeritasProject />;  
+        return <VeritasCaseStudy />;  
       default:
         return (
           <div className="container" style={{ padding: '8rem 5%', textAlign: 'center' }}>

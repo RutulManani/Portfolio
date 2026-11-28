@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# full-size source images kept locally (optimised copies live in src/assets/images)
+/image-originals

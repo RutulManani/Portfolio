@@ -1,9 +1,9 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import AirbnbProject from './projects/AirbnbProject';
-import SpendSmartProject from './projects/SpendSmartProject';
-import LocusProject from './projects/LocusProject';
 import VeritasCaseStudy from './projects/VeritasCaseStudy';
+import LocusCaseStudy from './projects/LocusCaseStudy';
+import SpendSmartCaseStudy from './projects/SpendSmartCaseStudy';
+import AirbnbCaseStudy from './projects/AirbnbCaseStudy';
 import '../components/ProjectDetail.css';
 
 const ProjectDetail = () => {
@@ -13,14 +13,14 @@ const ProjectDetail = () => {
   const renderProject = () => {
     switch(id) {
       case '1':
-        return <AirbnbProject />;
+        return <AirbnbCaseStudy />;
       case '4':
       case 'spendsmart':
-        return <SpendSmartProject />;
+        return <SpendSmartCaseStudy />;
       case '5':
       case 'locus':
-        return <LocusProject />;
-            case '6':
+        return <LocusCaseStudy />;
+      case '6':
       case 'veritas':
         return <VeritasCaseStudy />;  
       default:

@@ -1,18 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Expand, X } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import {
+  EASE, Reveal, Head, Shot as Browser, CaseHero, Annotated, SectionBar, NextNav, useLightbox,
+} from '../../components/CaseStudy/CaseStudy';
 import heroImg from '../../assets/images/veritas-home-hero.jpg';
-import homeImg from '../../assets/images/veritas-home-final.webp';
-import earlyImg from '../../assets/images/veritas-early-vertical.webp';
+import homeImg from '../../assets/images/veritas-home-final.jpg';
+import earlyImg from '../../assets/images/veritas-early-vertical.jpg';
 import motorImg from '../../assets/images/veritas-motor.jpg';
-import healthImg from '../../assets/images/veritas-health.webp';
-import smeImg from '../../assets/images/veritas-sme.webp';
-import mobileImg from '../../assets/images/veritas-mobile.webp';
+import healthImg from '../../assets/images/veritas-health.jpg';
+import smeImg from '../../assets/images/veritas-sme.jpg';
+import mobileImg from '../../assets/images/veritas-mobile.jpg';
 import iaBeforeImg from '../../assets/images/veritas-ia-before.jpg';
 import iaAfterImg from '../../assets/images/veritas-ia-after.jpg';
 import movesImg from '../../assets/images/veritas-five-moves.jpg';
-import './VeritasCaseStudy.css';
 
 /* =========================================================
    CONTENT
@@ -99,191 +100,27 @@ const PRODUCTS = [
 ];
 
 /* =========================================================
-   BUILDING BLOCKS
-   ========================================================= */
-
-const EASE = [0.22, 1, 0.36, 1];
-
-const Reveal = ({ children, delay = 0, className, as = 'div' }) => {
-  const M = motion[as];
-  return (
-    <M
-      className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -60px 0px' }}
-      transition={{ duration: 0.55, delay, ease: EASE }}
-    >
-      {children}
-    </M>
-  );
-};
-
-const Head = ({ label, title, children }) => (
-  <Reveal className="cs-head">
-    {label && <span className="cs-label">{label}</span>}
-    <h2>{title}</h2>
-    {children && <p className="cs-lead">{children}</p>}
-  </Reveal>
-);
-
-/* A screen on the page: rounded image, with a small expand button in the
-   corner that opens it full size. `title` names the button for screen readers. */
-const Browser = ({ children, title, onExpand, className = '' }) => (
-  <div className={`cs-browser ${className}`}>
-    <div className="cs-browser-body">{children}</div>
-    {onExpand && (
-      <button type="button" className="cs-expand" onClick={onExpand} aria-label={`Open ${title || 'image'} full size`}>
-        <Expand size={16} />
-      </button>
-    )}
-  </div>
-);
-
-/* Sticky section bar: slides in under the site nav once the hero is
-   scrolled past, highlights the section being read, scrolls on click.
-   The site nav stays visible above it, so the logo still goes home. */
-function SectionBar() {
-  const [show, setShow] = useState(false);
-  const [active, setActive] = useState(SECTIONS[0].id);
-  const [top, setTop] = useState(64);
-  const listRef = useRef(null);
-
-  useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const nav = document.querySelector('.nav-header');
-      const navH = nav ? nav.getBoundingClientRect().height : 64;
-      setTop(navH);
-      const first = document.getElementById(SECTIONS[0].id);
-      setShow(first ? first.getBoundingClientRect().top < navH + 120 : false);
-      // active = last section whose top has passed 35% of the viewport
-      const line = window.innerHeight * 0.35;
-      let cur = SECTIONS[0].id;
-      SECTIONS.forEach((sec) => {
-        const el = document.getElementById(sec.id);
-        if (el && el.getBoundingClientRect().top <= line) cur = sec.id;
-      });
-      setActive(cur);
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  // keep the active label in view when the bar scrolls sideways (phones)
-  useEffect(() => {
-    const el = listRef.current?.querySelector(`[data-id="${active}"]`);
-    if (el && listRef.current.scrollWidth > listRef.current.clientWidth) {
-      el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-    }
-  }, [active]);
-
-  const go = (e, id) => {
-    e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  return (
-    <nav
-      className={`cs-bar${show ? ' is-on' : ''}`}
-      style={{ top }}
-      aria-label="Case study sections"
-      aria-hidden={!show}
-    >
-      <ul ref={listRef} className="cs-wrap">
-        {SECTIONS.map((sec) => (
-          <li key={sec.id}>
-            <a
-              href={`#${sec.id}`}
-              data-id={sec.id}
-              className={active === sec.id ? 'on' : ''}
-              aria-current={active === sec.id ? 'true' : undefined}
-              tabIndex={show ? 0 : -1}
-              onClick={(e) => go(e, sec.id)}
-            >
-              {sec.t}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
-/* =========================================================
    PAGE
    ========================================================= */
 
 export default function VeritasCaseStudy() {
-  const navigate = useNavigate();
   const [split, setSplit] = useState(true);
-  const [spot, setSpot] = useState(null);
-  const [lightbox, setLightbox] = useState(null);
-
-  useEffect(() => {
-    if (!lightbox) return undefined;
-    const onKey = (e) => e.key === 'Escape' && setLightbox(null);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [lightbox]);
-
-  const open = (src, alt) => setLightbox({ src, alt });
+  const [open, lightbox] = useLightbox();
 
   return (
     <article className="cs">
-      <SectionBar />
+      <SectionBar sections={SECTIONS} />
       {/* ================= HERO ================= */}
-      <header className="cs-wrap cs-hero">
-        <button type="button" className="cs-back" onClick={() => navigate('/', { state: { scrollToProjects: true } })}>
-          <ArrowLeft size={16} /> All work
-        </button>
-        <div className="cs-hero-grid">
-          <Reveal>
-            <span className="cs-label">Veritas · Clarion Fintech</span>
-            <h1>Simplifying a multi&#8209;insurer insurance website</h1>
-            <p className="cs-intro">
-              I led the redesign of Veritas, an insurance broker selling motor, health, business and life cover
-              from 25+ insurers. I audited the existing site with every team that ran it, defined a simpler
-              structure, and designed the new website on top of it.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1} className="cs-hero-shot">
-            <Browser title="veritasins.com" onExpand={() => open(heroImg, 'Veritas homepage')}>
-              <img src={heroImg} alt="The redesigned Veritas homepage with a product bar, value points and ratings" />
-            </Browser>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.08}>
-          <dl className="cs-meta">
-            {META.map((m) => (
-              <div key={m.k}>
-                <dt>{m.k}</dt>
-                <dd>{m.v}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-
-        <Reveal delay={0.14}>
-          <ul className="cs-results">
-            {RESULTS.map((r) => (
-              <li key={r.l}>
-                <b>{r.v}</b>
-                <span>{r.l}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </header>
+      <CaseHero
+        label="Veritas · Clarion Fintech"
+        title={<>Simplifying a multi&#8209;insurer insurance website</>}
+        intro="I led the redesign of Veritas, an insurance broker selling motor, health, business and life cover from 25+ insurers. I audited the existing site with every team that ran it, defined a simpler structure, and designed the new website on top of it."
+        img={heroImg}
+        imgAlt="The redesigned Veritas homepage with a product bar, value points and ratings"
+        open={open}
+        meta={META}
+        results={RESULTS}
+      />
 
       {/* ================= CHALLENGE ================= */}
       <section id="challenge" className="cs-wrap cs-section">
@@ -471,46 +308,7 @@ export default function VeritasCaseStudy() {
           The homepage had to sell, build trust and route people, all in one scroll. Hover a note to find it on
           the page.
         </Head>
-        <div className="cs-annot">
-          <Reveal className="cs-annot-shot">
-            <Browser title="Homepage" onExpand={() => open(homeImg, 'Full Veritas homepage')}>
-              <div className="cs-pins">
-                <img src={homeImg} alt="Full Veritas homepage" loading="lazy" />
-                {HOTSPOTS.map((h, i) => (
-                  <button
-                    key={h.t}
-                    type="button"
-                    className={`cs-pin${spot === i ? ' on' : ''}`}
-                    style={{ left: `${h.x}%`, top: `${h.y}%` }}
-                    onMouseEnter={() => setSpot(i)}
-                    onMouseLeave={() => setSpot(null)}
-                    onFocus={() => setSpot(i)}
-                    onBlur={() => setSpot(null)}
-                    aria-label={`${i + 1}. ${h.t}`}
-                  >
-                    {i + 1}
-                  </button>
-                ))}
-              </div>
-            </Browser>
-          </Reveal>
-          <ol className="cs-notes">
-            {HOTSPOTS.map((h, i) => (
-              <li
-                key={h.t}
-                className={spot === i ? 'on' : ''}
-                onMouseEnter={() => setSpot(i)}
-                onMouseLeave={() => setSpot(null)}
-              >
-                <span>{i + 1}</span>
-                <div>
-                  <b>{h.t}</b>
-                  <p>{h.d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <Annotated img={homeImg} alt="Full Veritas homepage" spots={HOTSPOTS} open={open} />
       </section>
 
       {/* ================= ITERATION ================= */}
@@ -632,42 +430,10 @@ export default function VeritasCaseStudy() {
       </section>
 
       {/* ================= NEXT ================= */}
-      <nav className="cs-wrap cs-next" aria-label="More projects">
-        <Link to="/projects/1">
-          <ArrowLeft size={16} /> Airbnb
-        </Link>
-        <Link to="/projects/5" className="primary">
-          Next: Locus AI <ArrowRight size={16} />
-        </Link>
-      </nav>
+      <NextNav prev={{ to: '/projects/1', t: 'Airbnb' }} next={{ to: '/projects/5', t: 'Locus AI' }} />
 
       {/* ================= LIGHTBOX ================= */}
-      <AnimatePresence>
-        {lightbox && (
-          <motion.div
-            className="cs-lightbox"
-            onClick={() => setLightbox(null)}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={lightbox.alt}
-          >
-            <button type="button" className="cs-lightbox-close" aria-label="Close" onClick={() => setLightbox(null)}>
-              <X size={20} />
-            </button>
-            <motion.img
-              src={lightbox.src}
-              alt={lightbox.alt}
-              initial={{ scale: 0.97 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.97 }}
-              onClick={(e) => e.stopPropagation()}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {lightbox}
     </article>
   );
 }

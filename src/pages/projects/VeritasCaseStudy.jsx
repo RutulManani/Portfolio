@@ -430,7 +430,7 @@ export default function VeritasCaseStudy() {
       </section>
 
       {/* ================= NEXT ================= */}
-      <NextNav prev={{ to: '/projects/1', t: 'Airbnb' }} next={{ to: '/projects/5', t: 'Locus AI' }} />
+      <NextNav prev={{ to: '/projects/1', t: 'Airbnb' }} next={{ to: '/projects/7', t: 'Vosyn' }} />
 
       {/* ================= LIGHTBOX ================= */}
       {lightbox}

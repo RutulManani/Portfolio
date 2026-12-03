@@ -2,7 +2,7 @@ import heroImg from '../../assets/images/Locus.png';
 import connectImg from '../../assets/images/locus-connect.png';
 import syncImg from '../../assets/images/locus-sync.png';
 import homeImg from '../../assets/images/locus-home.png';
-import askImg from '../../assets/images/locus-detail.png';
+import askImg from '../../assets/images/locus-detail.jpg';
 import explorerImg from '../../assets/images/locus-decision-log.png';
 import pulseImg from '../../assets/images/locus-pulse.png';
 import {
@@ -221,7 +221,7 @@ export default function LocusCaseStudy() {
         />
       </section>
 
-      <NextNav prev={{ to: '/projects/6', t: 'Veritas' }} next={{ to: '/projects/7', t: 'Vosyn' }} />
+      <NextNav prev={{ to: '/projects/7', t: 'Vosyn' }} next={{ to: '/projects/4', t: 'SpendSmart' }} />
       {lightbox}
     </article>
   );

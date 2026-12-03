@@ -22,7 +22,6 @@ import engage6 from '../../assets/images/vosyn-engage-6.jpg';
 import engage7 from '../../assets/images/vosyn-engage-7.jpg';
 import engage8 from '../../assets/images/vosyn-engage-8.jpg';
 import buttonsImg from '../../assets/images/vosyn-buttons.jpg';
-import colorsImg from '../../assets/images/vosyn-colors.jpg';
 import {
   Reveal, Head, CaseHero, Steps, ZoomShot, SectionBar, NextNav, useLightbox,
 } from '../../components/CaseStudy/CaseStudy';
@@ -353,16 +352,13 @@ export default function VosynCaseStudy() {
             with responsive type for 1024, 1440 and 1920 px screens.
           </p>
         </Reveal>
-        <div className="cs-pair">
-          <Reveal>
-            <ZoomShot src={buttonsImg} alt="Button component states" open={open} />
-            <p className="cs-cap"><b>Buttons:</b> primary, secondary and glow, in every state.</p>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <ZoomShot src={colorsImg} alt="Colour palette with Figma variable names" open={open} />
-            <p className="cs-cap"><b>Colours:</b> named Figma variables with hex values.</p>
-          </Reveal>
-        </div>
+        <Reveal>
+          <ZoomShot src={buttonsImg} alt="VosynVerse design system: typography for two screen sizes and every core component" open={open} />
+          <p className="cs-cap">
+            <b>The system at a glance:</b> typography for 1024–1440 px and 1920 px+, then buttons, dropdowns,
+            notifications, text fields, tabs, tags, toggles, checkboxes and radio buttons, each in every state.
+          </p>
+        </Reveal>
       </section>
 
       {/* ================= REFLECTION ================= */}
@@ -378,7 +374,7 @@ export default function VosynCaseStudy() {
         </ul>
       </section>
 
-      <NextNav prev={{ to: '/projects/5', t: 'Locus AI' }} next={{ to: '/projects/4', t: 'SpendSmart' }} />
+      <NextNav prev={{ to: '/projects/6', t: 'Veritas' }} next={{ to: '/projects/5', t: 'Locus AI' }} />
       {lightbox}
     </article>
   );

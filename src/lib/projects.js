@@ -25,20 +25,6 @@ export const projects = [
     link: '/projects/6',
   },
   {
-    id: 'locus',
-    title: 'Design system for an AI decision platform',
-    summary:
-      'A token-driven library of 70+ components behind an AI tool that turns team threads into cited decisions. 17 of 25 interviewees asked for early access.',
-    name: 'Locus AI',
-    org: 'PM Accelerator',
-    tags: ['AI', 'Design system', '0 → 1'],
-    tone: 'locus',
-    fit: 'inset',
-    image: require('../assets/images/Locus.png'),
-    alt: 'Locus AI design system: buttons, inputs, pricing cards, calendar and logo',
-    link: '/projects/5',
-  },
-  {
     id: 'vosyn',
     title: 'Designing the home dashboard for an AI translation platform',
     summary:
@@ -51,6 +37,20 @@ export const projects = [
     image: require('../assets/images/vosyn-hero.jpg'),
     alt: 'VosynVerse home dashboard with content cards, music player and language streak',
     link: '/projects/7',
+  },
+  {
+    id: 'locus',
+    title: 'Design system for an AI decision platform',
+    summary:
+      'A token-driven library of 70+ components behind an AI tool that turns team threads into cited decisions. 17 of 25 interviewees asked for early access.',
+    name: 'Locus AI',
+    org: 'PM Accelerator',
+    tags: ['AI', 'Design system', '0 → 1'],
+    tone: 'locus',
+    fit: 'inset',
+    image: require('../assets/images/Locus.png'),
+    alt: 'Locus AI design system: buttons, inputs, pricing cards, calendar and logo',
+    link: '/projects/5',
   },
   {
     id: 'spendsmart',

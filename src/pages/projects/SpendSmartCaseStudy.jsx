@@ -254,7 +254,7 @@ export default function SpendSmartCaseStudy() {
         />
       </section>
 
-      <NextNav prev={{ to: '/projects/5', t: 'Locus AI' }} next={{ to: '/projects/1', t: 'Airbnb' }} />
+      <NextNav prev={{ to: '/projects/7', t: 'Vosyn' }} next={{ to: '/projects/1', t: 'Airbnb' }} />
       {lightbox}
     </article>
   );

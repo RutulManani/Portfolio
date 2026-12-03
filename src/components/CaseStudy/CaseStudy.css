@@ -832,7 +832,7 @@ button.cs-crop { cursor: zoom-in; }
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 16px;
 }
-.cs-cards li {
+.cs-cards > li {
   padding: 20px;
   border-radius: 16px;
   border: 1px solid var(--hairline);
@@ -840,15 +840,15 @@ button.cs-crop { cursor: zoom-in; }
   align-content: start;
   gap: 6px;
 }
-.cs-cards li > span {
+.cs-cards > li > span {
   font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
 }
-.cs-cards b { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; }
-.cs-cards p { font-size: var(--fs-small); color: var(--faint); line-height: 1.55; }
+.cs-cards > li > b { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; }
+.cs-cards > li > p { font-size: var(--fs-small); color: var(--faint); line-height: 1.55; }
 .cs-cards q { quotes: none; font-size: var(--fs-small); color: var(--text); font-style: normal; }
 
 /* found -> fixed rows (usability test) */
@@ -1045,4 +1045,52 @@ button.cs-crop { cursor: zoom-in; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cs-recording, .cs-recording-arrow, .cs-screen-card { transition: none; }
+}
+
+/* ---- Vosyn: versions, statuses, findings, wireframe grid ---- */
+.cs-block-gap { margin-top: 40px; }
+.cs-grid3--spaced, .cs-pair--spaced { margin-top: 40px; }
+.cs-grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 20px;
+}
+@media (max-width: 960px) { .cs-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .cs-grid4 { grid-template-columns: 1fr; } }
+
+.cs-screen--version { margin-top: 72px; }
+.cs-screen-text h3 + .cs-status { margin-top: 10px; }
+.cs-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cs-status--no { color: var(--faint); border: 1px solid var(--hairline); }
+.cs-status--mid { color: #b45309; background: color-mix(in srgb, #f59e0b 16%, transparent); }
+:root:not([data-theme='light']) .cs-status--mid { color: #fbbf24; }
+.cs-why { display: block; margin-top: 16px; font-size: var(--fs-small); font-weight: 600; }
+.cs-stack { display: grid; gap: 16px; }
+
+/* short bullet list inside text and cards */
+.cs-ticks { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.cs-ticks li {
+  position: relative;
+  padding-left: 18px;
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--faint);
+}
+.cs-ticks li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }

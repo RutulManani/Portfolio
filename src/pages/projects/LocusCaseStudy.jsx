@@ -221,7 +221,7 @@ export default function LocusCaseStudy() {
         />
       </section>
 
-      <NextNav prev={{ to: '/projects/6', t: 'Veritas' }} next={{ to: '/projects/4', t: 'SpendSmart' }} />
+      <NextNav prev={{ to: '/projects/6', t: 'Veritas' }} next={{ to: '/projects/7', t: 'Vosyn' }} />
       {lightbox}
     </article>
   );

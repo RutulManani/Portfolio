@@ -100,7 +100,7 @@ export default function AirbnbCaseStudy() {
 
       <CaseHero
         label="Airbnb · Humber College"
-        title="Small changes, big trust"
+        title="Building trust so guests book with confidence"
         intro="Guests explored Airbnb but left right before booking, because they couldn’t trust what they saw. I benchmarked competitors, interviewed 10 travellers, found where trust breaks, and designed small changes that rebuild it at the moment of decision."
         img={heroImg}
         imgAlt="Two phones showing Airbnb listing concepts with verified details"

@@ -73,6 +73,7 @@
   margin: 4px 0 0;
   padding: 0;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 .ws-tags li {
@@ -144,6 +145,7 @@
 .ws--locus { --ground: var(--p-locus); }
 .ws--spend { --ground: var(--p-spend); }
 .ws--airbnb { --ground: var(--p-airbnb); }
+.ws--vosyn { --ground: var(--p-vosyn); }
 .ws--inset::before {
   content: '';
   position: absolute;

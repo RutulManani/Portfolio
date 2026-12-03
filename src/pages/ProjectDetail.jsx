@@ -4,6 +4,7 @@ import VeritasCaseStudy from './projects/VeritasCaseStudy';
 import LocusCaseStudy from './projects/LocusCaseStudy';
 import SpendSmartCaseStudy from './projects/SpendSmartCaseStudy';
 import AirbnbCaseStudy from './projects/AirbnbCaseStudy';
+import VosynCaseStudy from './projects/VosynCaseStudy';
 import '../components/ProjectDetail.css';
 
 const ProjectDetail = () => {
@@ -20,6 +21,9 @@ const ProjectDetail = () => {
       case '5':
       case 'locus':
         return <LocusCaseStudy />;
+      case '7':
+      case 'vosyn':
+        return <VosynCaseStudy />;
       case '6':
       case 'veritas':
         return <VeritasCaseStudy />;  

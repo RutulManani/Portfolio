@@ -14,6 +14,8 @@ import Testimonials from './sections/Testimonials';
 // Pages
 import About from './pages/About';
 import ProjectDetail from './pages/ProjectDetail';
+import Rationale from './pages/Rationale';
+import RationaleArticle from './pages/RationaleArticle';
 
 function ScrollToTop() {
   const { pathname, state } = useLocation();
@@ -52,6 +54,8 @@ function AppContent() {
         />
         <Route path="/about" element={<About />} />
         <Route path="/projects/:id" element={<ProjectDetail />} />
+        <Route path="/rationale" element={<Rationale />} />
+        <Route path="/rationale/:slug" element={<RationaleArticle />} />
       </Routes>
 
       <Footer />

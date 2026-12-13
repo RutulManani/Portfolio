@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Nav.css';
 
 export default function Nav({ theme, onToggleTheme }) {
   // True once the page has scrolled past ~12px — drives the blur bar
   const [scrolled, setScrolled] = useState(false);
+  // Phone menu (under 640px the links move into it)
+  const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const isHome = location.pathname === '/';
@@ -17,7 +19,22 @@ export default function Nav({ theme, onToggleTheme }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Close the menu on navigation, lock page scroll while it's open, Esc closes it
+  useEffect(() => { setMenuOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => e.key === 'Escape' && setMenuOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
+
   const goWork = () => {
+    setMenuOpen(false);
     if (!isHome) {
       navigate('/', { state: { scrollToProjects: true } });
       return;
@@ -26,12 +43,13 @@ export default function Nav({ theme, onToggleTheme }) {
   };
 
   const goHome = () => {
+    setMenuOpen(false);
     if (isHome) window.scrollTo({ top: 0, behavior: 'smooth' });
     else navigate('/');
   };
 
   return (
-    <header className={`nav-header${scrolled ? ' scrolled' : ''}`}>
+    <header className={`nav-header${scrolled ? ' scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
       <button onClick={goHome} className="nav-logo" aria-label="Rutul Manani, go to home">
         <span className="nav-logo-word">
           Rutul Manani
@@ -48,8 +66,53 @@ export default function Nav({ theme, onToggleTheme }) {
         >
           About
         </Link>
+        <Link
+          to="/rationale"
+          className="nav-link"
+          aria-current={location.pathname.startsWith('/rationale') ? 'page' : undefined}
+        >
+          Rationale
+        </Link>
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </nav>
+
+      <div className="nav-phone">
+        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        <button
+          type="button"
+          className="nav-menu-btn"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          aria-controls="nav-sheet"
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+        </button>
+      </div>
+
+      {menuOpen && (
+        <nav id="nav-sheet" className="nav-sheet" aria-label="Main">
+          <button type="button" onClick={goWork} className="nav-sheet-link" style={{ animationDelay: '0.02s' }}>
+            Work
+          </button>
+          <Link
+            to="/about"
+            className="nav-sheet-link"
+            style={{ animationDelay: '0.06s' }}
+            aria-current={location.pathname === '/about' ? 'page' : undefined}
+          >
+            About
+          </Link>
+          <Link
+            to="/rationale"
+            className="nav-sheet-link"
+            style={{ animationDelay: '0.1s' }}
+            aria-current={location.pathname.startsWith('/rationale') ? 'page' : undefined}
+          >
+            Rationale
+          </Link>
+        </nav>
+      )}
     </header>
   );
 }

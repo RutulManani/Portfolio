@@ -317,3 +317,80 @@
 /* ---- type scale (Figtree) ---- */
 .nav-logo-word { font-size: var(--fs-body); font-weight: 700; letter-spacing: -0.01em; }
 .nav-link { font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; }
+
+/* ============================================================
+   Phones (under 640px): links move into a menu sheet; the logo,
+   theme toggle and menu button stay in the bar.
+   ============================================================ */
+.nav-phone { display: none; }
+
+@media (max-width: 639px) {
+  .nav-links.nav-links--always { display: none; }
+  .nav-phone {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .nav-phone .nav-theme-toggle { margin-left: 0; height: 2.5rem; width: 2.5rem; }
+  .nav-menu-btn { transition: border-color 0.3s; }
+  .nav-menu-btn:hover,
+  .nav-menu-btn[aria-expanded='true'] { border-color: var(--text); }
+
+  /* keep the bar solid while the sheet is open */
+  .nav-header.menu-open {
+    background: var(--primary);
+    border-bottom-color: var(--hairline);
+  }
+
+  .nav-sheet {
+    /* hangs off the bottom of the fixed header; the page behind can't scroll */
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 1rem 40px;
+    background: var(--primary);
+    animation: navSheetIn 0.25s ease both;
+  }
+  .nav-sheet-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 20px 4px;
+    border: 0;
+    border-bottom: 1px solid var(--hairline);
+    background: none;
+    font-family: var(--font-sans);
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-align: left;
+    text-decoration: none;
+    color: var(--text);
+    cursor: pointer;
+    opacity: 0;
+    animation: navLinkIn 0.35s ease forwards;
+  }
+  /* the current page gets the accent dot */
+  .nav-sheet-link[aria-current='page']::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+@keyframes navSheetIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes navLinkIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-sheet, .nav-sheet-link { animation: none; opacity: 1; }
+}

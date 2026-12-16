@@ -47,34 +47,28 @@ export const TESTIMONIALS = [
 
 export const EXPERIENCE = [
   {
-    when: 'Jun – Aug 2026',
+    when: 'Jun 2026 – Present',
     company: 'PM Accelerator',
     title: 'AI UX/UI Designer',
     text: 'Designed Locus AI end to end, an AI platform that turns team threads into searchable decisions.',
   },
   {
-    when: 'Oct 2025 – Feb 2026',
-    company: 'Workland',
-    title: 'UX/UI Designer',
-    text: 'Led UX/UI and built the design system for ATLAS, a recruiting platform for 30+ enterprise clients.',
+    when: 'Oct 2025 – Jan 2026',
+    company: 'CGI Inc.',
+    title: 'Frontend Developer (UI/UX)',
+    text: '',
   },
   {
-    when: 'May – Dec 2024',
+    when: 'May 2024 – Jan 2025',
     company: 'Vosyn',
     title: 'Product Designer',
     text: 'Designed AI-powered interfaces, including the home screen, and tested them with users.',
   },
   {
-    when: 'Apr 2022 – Dec 2023',
+    when: 'Apr 2021 – Dec 2023',
     company: 'Clarion Fintech',
     title: 'UI/UX Design Lead',
     text: 'Led design across insurance products for 10,000+ customers. Research-led redesigns raised engagement 25%.',
-  },
-  {
-    when: 'Nov 2021 – Apr 2022',
-    company: 'Codemischief',
-    title: 'UI/UX Designer',
-    text: 'Wireframes, flows and prototypes for web and mobile products.',
   },
   {
     when: 'May – Jul 2021',
@@ -84,7 +78,7 @@ export const EXPERIENCE = [
   },
 ];
 
-export const COMPANIES = ['PM Accelerator', 'Workland', 'Vosyn', 'Clarion Fintech', 'Codemischief', 'Studioworks'];
+export const COMPANIES = ['PM Accelerator', 'CGI Inc.', 'Vosyn', 'Clarion Fintech', 'Studioworks'];
 
 export const EXPERTISE = [
   {

@@ -14,7 +14,7 @@ export default function Hero() {
         </h1>
         <p className="hero-sub">
           Focused on <strong>AI-driven applications</strong> and <strong>B2B SaaS</strong>, with a track
-          record across <strong>insurtech, HR tech and early-stage startups</strong>.
+          record across <strong>insurtech, fintech and early-stage startups</strong>.
         </p>
       </div>
       <Threads />
